@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@layer base {
+  :root { color-scheme: light; }
+  html, body { background: #F5F5F5; color: #111111; }
+  body { font-family: Manrope, ui-sans-serif, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { text-wrap: balance; }
+  :focus-visible { outline: 2px solid #E0283F; outline-offset: 2px; }
+  input, select, textarea { font: inherit; }
+}
+@layer components {
+  .gutter { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .field { @apply w-full rounded-xl border border-line bg-white px-3.5 py-3 text-[15px] text-ink outline-none transition placeholder:text-ink-400 focus:border-brand-600 focus:ring-4 focus:ring-mint-200; }
+  .label { @apply mb-1.5 block text-[13px] font-semibold text-ink-700; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-[15px] font-bold transition active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply btn bg-brand text-white hover:bg-brand-800 shadow-card; }
+  .btn-soft { @apply btn bg-mint-200 text-brand hover:bg-mint-300; }
+  .btn-ghost { @apply btn bg-white text-ink border border-line hover:border-ink-300; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-[13px] font-semibold transition; }
+  .card { @apply rounded-2xl bg-white shadow-card; }
+  .tnum { font-variant-numeric: tabular-nums; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 31; background: #fff; }
